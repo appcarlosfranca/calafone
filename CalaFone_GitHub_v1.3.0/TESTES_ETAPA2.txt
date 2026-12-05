@@ -1,0 +1,120 @@
+CalaFone — Etapa 2 | testes locais (não homologação Android)
+
+TAP version 13
+# Subtest: teste ativo sem rede
+ok 1 - teste ativo sem rede
+  ---
+  duration_ms: 1.580702
+  type: 'test'
+  ...
+# Subtest: anual ativo
+ok 2 - anual ativo
+  ---
+  duration_ms: 1.16602
+  type: 'test'
+  ...
+# Subtest: carência no vencimento
+ok 3 - carência no vencimento
+  ---
+  duration_ms: 0.21979
+  type: 'test'
+  ...
+# Subtest: carência finalizada
+ok 4 - carência finalizada
+  ---
+  duration_ms: 0.163295
+  type: 'test'
+  ...
+# Subtest: relógio retrocedido
+ok 5 - relógio retrocedido
+  ---
+  duration_ms: 0.116355
+  type: 'test'
+  ...
+# Subtest: sem licença
+ok 6 - sem licença
+  ---
+  duration_ms: 0.083886
+  type: 'test'
+  ...
+# Subtest: datas inválidas
+ok 7 - datas inválidas
+  ---
+  duration_ms: 0.131487
+  type: 'test'
+  ...
+# Subtest: sete lembretes prévios
+ok 8 - sete lembretes prévios
+  ---
+  duration_ms: 0.204717
+  type: 'test'
+  ...
+# Subtest: não reagendar lembretes passados
+ok 9 - não reagendar lembretes passados
+  ---
+  duration_ms: 0.456826
+  type: 'test'
+  ...
+# Subtest: sete temas com contraste textual mínimo WCAG AA
+ok 10 - sete temas com contraste textual mínimo WCAG AA
+  ---
+  duration_ms: 2.328444
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 70.028091
+
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+OK 1 ? normaliza??o +55, DDD e formata??o
+OK 2 ? agenda sem DDD
+OK 3 ? prefixo de operadora
+OK 4 ? prefixo internacional 0055
+OK 5 ? DDD n?o ? ignorado para insist?ncia
+OK 6 ? n?mero internacional mant?m identidade
+OK 7 ? pausa e ramal
+OK 8 ? n?mero curto salvo
+OK 9 ? contato salvo
+OK 10 ? VIP tem preced?ncia
+OK 11 ? desconhecido bloqueado
+OK 12 ? n?mero curto desconhecido
+OK 13 ? n?mero curto salvo liberado
+OK 14 ? emerg?ncia 190
+OK 15 ? emerg?ncia 192
+OK 16 ? emerg?ncia 193
+OK 17 ? identifica??o indispon?vel
+OK 18 ? retorno dentro de 30 min
+OK 19 ? retorno expirado
+OK 20 ? retorno no futuro n?o vale
+OK 21 ? janela de retorno configur?vel
+OK 22 ? segunda chamada em 3 min
+OK 23 ? insist?ncia fora da janela
+OK 24 ? limite 3 ? segunda bloqueada
+OK 25 ? limite 3 ? terceira liberada
+OK 26 ? insist?ncia desligada
+OK 27 ? quantidade e tempo personalizados
+OK 28 ? tentativas futuras ignoradas
+OK 29 ? abertura ativa
+OK 30 ? abertura expirada automaticamente
+OK 31 ? prote??o desligada
+OK 32 ? licen?a inv?lida
+OK 33 ? cache indispon?vel: fail-open
+OK 34 ? 8 d?gitos iguais com DDD distinto ? regra solicitada
+TOTAL: 34 testes de regras aprovados
+
+OK análise sintática: App.js
+OK análise sintática: src/ScreeningPanel.js
+OK análise sintática: src/screening.js
+OK análise sintática: plugins/withScreening.js
+
+Backend e identidade: comparação com a Etapa 1
+Logo original idêntico
+Sete temas idênticos
+Sem SDK Android/Gradle e dependências instaladas; build, prebuild real e testes telefônicos não executados.

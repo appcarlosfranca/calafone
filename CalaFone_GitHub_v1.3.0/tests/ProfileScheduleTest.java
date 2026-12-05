@@ -1,0 +1,2 @@
+import br.com.calafone.screening.ProfileSchedule;
+public class ProfileScheduleTest {public static void main(String[] args){boolean[] x={ProfileSchedule.matches(2,420,1140,1,420),!ProfileSchedule.matches(2,420,1140,1,1140),!ProfileSchedule.matches(2,420,1140,2,500),ProfileSchedule.matches(2,1140,420,1,1200),ProfileSchedule.matches(2,1140,420,2,100),!ProfileSchedule.matches(2,1140,420,2,420),ProfileSchedule.matches(1,0,0,0,700),ProfileSchedule.matches(64,1200,300,0,100)};for(boolean b:x)if(!b)throw new AssertionError();System.out.println("8 testes de agendamento aprovados");}}

@@ -1,0 +1,11 @@
+CalaFone Web 1.5.1 — Distribuição do APK
+
+ANTES DE PUBLICAR A WEB:
+1. Baixe o APK da execução Android #7 já testada e extraia do ZIP.
+2. Renomeie o APK para CalaFone-Android-1.3.1.apk.
+3. Crie uma GitHub Release com tag android-v1.3.1, marcada como pré-lançamento, e anexe o APK.
+4. Publique e teste o download sem login.
+5. Envie index.html e sw.js à raiz, mantendo os outros arquivos e workflows.
+
+O endereço do download é fixo: https://github.com/appcarlosfranca/calafone/releases/download/android-v1.3.1/CalaFone-Android-1.3.1.apk
+Não recompila nem altera o APK. Não altera o Supabase. O link depende da existência da release pública. Distribuição de homologação, não comercial.

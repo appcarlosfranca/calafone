@@ -1,0 +1,33 @@
+name: Android APK de teste
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      EXPO_PUBLIC_SUPABASE_URL: ${{ vars.EXPO_PUBLIC_SUPABASE_URL }}
+      EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+      EXPO_PUBLIC_LICENSE_PUBLIC_KEY_HEX: ${{ vars.EXPO_PUBLIC_LICENSE_PUBLIC_KEY_HEX }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: npm install --no-audit --no-fund
+      - run: npm test && bash tests/run-native-tests.sh && bash tests/run-refinement-tests.sh
+      - run: npx expo prebuild --platform android --clean --no-install
+      - run: cd android && ./gradlew assembleRelease --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CalaFone-APK-teste
+          path: android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error

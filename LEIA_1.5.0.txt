@@ -1,0 +1,4 @@
+CalaFone Web 1.5.0 — atualização incremental
+Envie index.html, app.css, web-app.mjs e sw.js à raiz do repositório, substituindo os existentes. O workflow web.yml existente publica esses arquivos automaticamente. Não altere o APK, o android.yml, web-config.js ou as chaves. O backend commercial-admin já foi publicado conforme registro da etapa anterior. Não reaplique SQL.
+Após execução verde, recarregue com Ctrl+F5, confira rodapé 1.5.0 e entre em Administração > Gestão administrativa e comercial. Verifique a listagem e os indicadores antes de alterar valores. Preço e cortesias são operações reais. Busca por página de 25 usuários. A cortesia não registra pagamento. Atualização da licença no Android depende de renovação online. Suspensão, download público do APK e sincronização integral não incluídos.
+Validação: sintaxe JS, referências HTML e integridade ZIP; navegação local bloqueada pelo ambiente, testes ponta a ponta pendentes.

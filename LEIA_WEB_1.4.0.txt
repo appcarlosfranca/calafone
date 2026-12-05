@@ -1,0 +1,8 @@
+CalaFone Web 1.4.0 — atualização isolada, não substitui o APK 1.3.1.
+1. Extraia o ZIP e envie seus arquivos web à raiz da branch main. Não apague arquivos existentes.
+2. Crie .github/workflows/web.yml no GitHub usando o conteúdo do arquivo fornecido (não substitua android.yml).
+3. Settings > Pages > Build and deployment > Source: GitHub Actions.
+4. Actions > CalaFone Web 1.4.0 > Run workflow. As variáveis públicas já cadastradas serão usadas automaticamente. Nunca use secret/service_role.
+5. Após sucesso abra o endereço existente e Ctrl+F5. Se necessário feche e reabra o PWA para atualizar o cache.
+6. Teste login, cadastro, administração, aparelhos, logout e instalação. Para links de recuperação/confirmação, configure Site URL e redirect URL no Supabase para https://appcarlosfranca.github.io/calafone/.
+A versão web não intercepta chamadas nem altera configurações nativas. Sessão em memória: novo login após fechar/recarregar. APK disponível via Actions, não download público direto. Nenhum backend ou arquivo nativo modificado.

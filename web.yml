@@ -1,0 +1,40 @@
+name: CalaFone Web 1.4.0
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['index.html','app.css','web-*.mjs','web-config.js','sw.js','manifest.json','logo.png','icon-*.png','.github/workflows/web.yml']
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: calafone-pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Preparar pagina
+        env:
+          PUBLIC_URL: ${{ vars.EXPO_PUBLIC_SUPABASE_URL }}
+          PUBLIC_KEY: ${{ vars.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          mkdir -p site
+          cp index.html app.css web-app.mjs web-themes.mjs manifest.json sw.js logo.png icon-192.png icon-512.png .nojekyll site/
+          node --input-type=module -e 'import fs from "node:fs"; const url=new URL(process.env.PUBLIC_URL);const key=process.env.PUBLIC_KEY;if(url.origin!=="https://mdsvgbpxgltuhbsxvwoj.supabase.co"||!key?.startsWith("sb_publishable_"))throw Error("Confira as variaveis publicas do Supabase");fs.writeFileSync("site/web-config.js","window.CALAFONE_CONFIG = "+JSON.stringify({url:url.origin,key})+";\n");'
+          node --check site/web-app.mjs
+          node --check site/sw.js
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        id: deploy

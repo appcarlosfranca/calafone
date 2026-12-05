@@ -1,0 +1,12 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {licenseStatus,reminderDates} from '../src/license.mjs';
+const start=Date.parse('2026-12-01T12:00:00Z'),expiry=Date.parse('2026-12-08T12:00:00Z'),grace=Date.parse('2026-12-15T12:00:00Z');
+const lease={plan:'trial',issued_at:new Date(start).toISOString(),expires_at:new Date(expiry).toISOString(),grace_until:new Date(grace).toISOString()};
+test('teste ativo sem rede',()=>assert.deepEqual(licenseStatus(lease,start),{state:'trial',days:7,allowed:true}));
+test('anual ativo',()=>assert.equal(licenseStatus({...lease,plan:'annual'},start).state,'annual'));
+test('carência no vencimento',()=>assert.deepEqual(licenseStatus(lease,expiry),{state:'grace',days:7,allowed:true}));
+test('carência finalizada',()=>assert.equal(licenseStatus(lease,grace).allowed,false));
+test('relógio retrocedido',()=>assert.equal(licenseStatus(lease,start,start+600000).state,'clock'));
+test('sem licença',()=>assert.equal(licenseStatus(null,start).allowed,false));
+test('datas inválidas',()=>assert.equal(licenseStatus({...lease,expires_at:'invalid'},start).allowed,false));
+test('sete lembretes prévios',()=>assert.equal(reminderDates(lease,start-1).length,7));
+test('não reagendar lembretes passados',()=>assert.equal(reminderDates(lease,expiry-3*86400000).length,2));

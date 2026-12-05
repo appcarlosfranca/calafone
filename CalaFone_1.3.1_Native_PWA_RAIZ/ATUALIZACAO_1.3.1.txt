@@ -1,0 +1,9 @@
+CalaFone v1.3.1 — atualização de homologação por e-mail
+
+GitHub: substituir App.js, app.json, package.json na raiz e src/api.js na pasta src. O Operations.java já corrigido no GitHub deve ser preservado. O arquivo supabase/functions/entitlement/index.ts espelha a lógica publicada no servidor (versão 4); pode ser atualizado no repositório para controle de versão. Não executar schema.sql ou etapa3.sql novamente. Não modificar as variáveis GitHub existentes.
+
+A ativação usa sessão autenticada e e-mail confirmado, sem novo OTP de ativação. O SMS legado permanece no backend. A coluna legada verified_phone recebe identidade etiquetada email:<endereço>, sem inventar um telefone. O limite, carência, assinatura, substituição e auditoria seguem a função SQL existente.
+
+Após compilar um NOVO workflow na branch main, baixar o APK, instalar, sair da sessão administrativa e entrar pelo acesso comum. Ativar por e-mail. Testar em aparelho Android com telefonia.
+
+22 testes JS, 34 testes Java de regras, 16 refinamentos e 8 testes de agenda aprovados localmente. Build Android e integração real da nova ativação ainda não homologados. PWA permanece na versão publicada, sem mudanças de interface.

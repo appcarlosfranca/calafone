@@ -1,0 +1,6 @@
+import * as S from 'expo-secure-store';
+import * as Crypto from 'expo-crypto';
+// Chunk auth sessions to stay below native Keychain entry size limits.
+export const storage={async getItem(k){const h=await S.getItemAsync(k);if(!h)return null;const {id,n}=JSON.parse(h);let value='';for(let i=0;i<n;i++){const p=await S.getItemAsync(`${k}.${id}.${i}`);if(p===null)throw Error('Armazenamento local incompleto');value+=p;}return value;},async setItem(k,v){const prev=await S.getItemAsync(k);const id=Crypto.randomUUID(), n=Math.ceil(v.length/500);for(let i=0;i<n;i++)await S.setItemAsync(`${k}.${id}.${i}`,v.slice(i*500,(i+1)*500));await S.setItemAsync(k,JSON.stringify({id,n}));if(prev){const p=JSON.parse(prev);for(let i=0;i<p.n;i++)await S.deleteItemAsync(`${k}.${p.id}.${i}`);}},async removeItem(k){const h=await S.getItemAsync(k);await S.deleteItemAsync(k);if(h){const {id,n}=JSON.parse(h);for(let i=0;i<n;i++)await S.deleteItemAsync(`${k}.${id}.${i}`);}}};
+let installationPromise;
+export function installation(){return installationPromise??=(async()=>{let raw=await storage.getItem('cf.install');if(raw)return JSON.parse(raw);const secret=Array.from(await Crypto.getRandomBytesAsync(32),x=>x.toString(16).padStart(2,'0')).join('');const x={id:Crypto.randomUUID(),secret};await storage.setItem('cf.install',JSON.stringify(x));return x;})();}

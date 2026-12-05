@@ -1,0 +1,12 @@
+# Roteiro de homologação — ainda não executado
+
+Utilize projeto de teste, números e e-mails próprios e pagamentos de teste. Não use dados reais de terceiros.
+
+1. Configuração: instalar dependências; executar `npm test`, `npx expo install --check`; compilar Android e iOS. Conferir sete temas em celular pequeno, tablet, orientação horizontal, teclado aberto e fonte ampliada.
+2. Banco: aplicar schema em banco limpo, executar advisors. Consultar `select tablename, rowsecurity from pg_tables where schemaname='public' and tablename like 'cf_%';` (todas devem ter RLS). Conferir ACLs de tabelas e funções e testar chamadas autenticadas/anon negadas; apenas preço é público via Edge. Testar acesso a painel com conta comum (403).
+3. Auth: signup por telefone, OTP incorreto/expirado, reenvio e limite de tentativas, vincular e confirmar e-mail, login por e-mail e telefone, recuperação por e-mail, troca de telefone, garantia de identidade após OTP, bloqueio de troca cruzada de contas. Verificar entrega real do SMS e templates de e-mail.
+4. Instalação: ativar dois aparelhos por SMS; terceiro sem substituição deve falhar. Substituir um, validar revogação quando ele atualizar, tentar segunda substituição antes de 24h (deve falhar), autorizar via admin e repetir. Testar duas ativações simultâneas, troca de número, segredo inválido e UUID de outra conta. Confirmar que cadastro repetido não reinicia trial.
+5. Licença: validar assinatura correta; alterar payload, assinatura e instalação (todos devem falhar); ativar modo avião, fechar e reabrir, verificar licença e tema; simular expiração e carência em ambiente de homologação; validar comportamento de relógio e lembretes locais em aparelho bloqueado, inclusive permissão negada.
+6. Compra: configurar preço, solicitar pedido, confirmar manualmente com referência única e recebimento verificado; confirmar repetição idempotente e duplicidade de referência rejeitada; verificar extensão anual, carência, alerta e auditoria. Testar confirmações concorrentes. Não há checkout automático nesta versão.
+7. Segurança: validar logs sem senha, OTP, segredo ou token; proteção de chave privada, rate limiting para SMS, erros genéricos, RLS, revogação, sessões offline, backups, LGPD e retenção mínima de dados. Revisar requisitos de MFA e lojas antes de produção.
+8. Etapa 2: testar motor nativo separadamente. Não usar a interface atual como evidência de bloqueio de chamadas.

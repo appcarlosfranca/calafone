@@ -1,0 +1,183 @@
+
+> calafone@1.3.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: teste ativo sem rede
+ok 1 - teste ativo sem rede
+  ---
+  duration_ms: 1.77063
+  type: 'test'
+  ...
+# Subtest: anual ativo
+ok 2 - anual ativo
+  ---
+  duration_ms: 1.59128
+  type: 'test'
+  ...
+# Subtest: carência no vencimento
+ok 3 - carência no vencimento
+  ---
+  duration_ms: 0.241953
+  type: 'test'
+  ...
+# Subtest: carência finalizada
+ok 4 - carência finalizada
+  ---
+  duration_ms: 0.144287
+  type: 'test'
+  ...
+# Subtest: relógio retrocedido
+ok 5 - relógio retrocedido
+  ---
+  duration_ms: 0.310376
+  type: 'test'
+  ...
+# Subtest: sem licença
+ok 6 - sem licença
+  ---
+  duration_ms: 0.150376
+  type: 'test'
+  ...
+# Subtest: datas inválidas
+ok 7 - datas inválidas
+  ---
+  duration_ms: 0.152289
+  type: 'test'
+  ...
+# Subtest: sete lembretes prévios
+ok 8 - sete lembretes prévios
+  ---
+  duration_ms: 0.235154
+  type: 'test'
+  ...
+# Subtest: não reagendar lembretes passados
+ok 9 - não reagendar lembretes passados
+  ---
+  duration_ms: 0.675645
+  type: 'test'
+  ...
+# Subtest: cinco perfis padrão
+ok 10 - cinco perfis padrão
+  ---
+  duration_ms: 3.957214
+  type: 'test'
+  ...
+# Subtest: modo estrito preservado
+ok 11 - modo estrito preservado
+  ---
+  duration_ms: 0.174102
+  type: 'test'
+  ...
+# Subtest: horário de resumo
+ok 12 - horário de resumo
+  ---
+  duration_ms: 0.191828
+  type: 'test'
+  ...
+# Subtest: horário inválido
+ok 13 - horário inválido
+  ---
+  duration_ms: 0.238759
+  type: 'test'
+  ...
+# Subtest: perfil inexistente
+ok 14 - perfil inexistente
+  ---
+  duration_ms: 0.346711
+  type: 'test'
+  ...
+# Subtest: agendamento inválido
+ok 15 - agendamento inválido
+  ---
+  duration_ms: 0.134102
+  type: 'test'
+  ...
+# Subtest: agrupa formato nacional e internacional
+ok 16 - agrupa formato nacional e internacional
+  ---
+  duration_ms: 0.250206
+  type: 'test'
+  ...
+# Subtest: separa linhas
+ok 17 - separa linhas
+  ---
+  duration_ms: 0.117476
+  type: 'test'
+  ...
+# Subtest: ordem decrescente dos eventos
+ok 18 - ordem decrescente dos eventos
+  ---
+  duration_ms: 0.266791
+  type: 'test'
+  ...
+# Subtest: proteção contra fórmulas CSV
+ok 19 - proteção contra fórmulas CSV
+  ---
+  duration_ms: 0.947063
+  type: 'test'
+  ...
+# Subtest: exportação e importação
+ok 20 - exportação e importação
+  ---
+  duration_ms: 0.937348
+  type: 'test'
+  ...
+# Subtest: versão incompatível
+ok 21 - versão incompatível
+  ---
+  duration_ms: 0.109385
+  type: 'test'
+  ...
+# Subtest: sete temas com contraste textual mínimo WCAG AA
+ok 22 - sete temas com contraste textual mínimo WCAG AA
+  ---
+  duration_ms: 4.377585
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 125.624819
+OK 1 ? normaliza??o +55, DDD e formata??o
+OK 2 ? agenda sem DDD
+OK 3 ? prefixo de operadora
+OK 4 ? prefixo internacional 0055
+OK 5 ? DDD n?o ? ignorado para insist?ncia
+OK 6 ? n?mero internacional mant?m identidade
+OK 7 ? pausa e ramal
+OK 8 ? n?mero curto salvo
+OK 9 ? contato salvo
+OK 10 ? VIP tem preced?ncia
+OK 11 ? desconhecido bloqueado
+OK 12 ? n?mero curto desconhecido
+OK 13 ? n?mero curto salvo liberado
+OK 14 ? emerg?ncia 190
+OK 15 ? emerg?ncia 192
+OK 16 ? emerg?ncia 193
+OK 17 ? identifica??o indispon?vel
+OK 18 ? retorno dentro de 30 min
+OK 19 ? retorno expirado
+OK 20 ? retorno no futuro n?o vale
+OK 21 ? janela de retorno configur?vel
+OK 22 ? segunda chamada em 3 min
+OK 23 ? insist?ncia fora da janela
+OK 24 ? limite 3 ? segunda bloqueada
+OK 25 ? limite 3 ? terceira liberada
+OK 26 ? insist?ncia desligada
+OK 27 ? quantidade e tempo personalizados
+OK 28 ? tentativas futuras ignoradas
+OK 29 ? abertura ativa
+OK 30 ? abertura expirada automaticamente
+OK 31 ? prote??o desligada
+OK 32 ? licen?a inv?lida
+OK 33 ? cache indispon?vel: fail-open
+OK 34 ? 8 d?gitos iguais com DDD distinto ? regra solicitada
+TOTAL: 34 testes de regras aprovados
+16 refinement checks passed
+8 testes de agendamento aprovados

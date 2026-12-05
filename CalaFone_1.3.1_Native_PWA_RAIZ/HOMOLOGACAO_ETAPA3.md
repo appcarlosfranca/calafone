@@ -1,0 +1,17 @@
+# Homologação — Etapa 3 (pendente em ambiente real)
+- [ ] Compilar Android e iOS, verificar instalação e regressão de todas as Etapas 1 e 2.
+- [ ] Selecionar sete temas e verificar celular/tablet, orientação e contraste.
+- [ ] Ativar cada perfil, editar nome/regras, testar contato/VIP/emergência/retorno e insistência em modo estrito.
+- [ ] Agendar turno diurno, noturno, domingo e sobreposição; testar relógio/fuso, mudança de dia e retorno manual.
+- [ ] Adicionar widget e bloco rápido; alternar perfis, abrir 15 min, verificar prazo e prioridade de agenda com app fechado.
+- [ ] Revogar papel de triagem, agenda e notificações; verificar indicadores de onboarding após retorno.
+- [ ] Fazer chamadas de teste em linhas distintas, números formatados e ocultos; verificar agrupamento e ausência de falsa identificação.
+- [ ] Salvar contato e cancelar formulário; ignorar, reexibir, limpar histórico e exportar CSV.
+- [ ] Testar aviso por bloqueio, resumo diário e modo sob demanda, inclusive Doze/reinício e notificações negadas.
+- [ ] Exportar/importar JSON válido, inválido e excessivo; confirmar que licença, cache, contadores e histórico local não mudam.
+- [ ] Criar projeto Supabase de homologação; aplicar schema e migração; testar RLS, trigger de cadastro e escopo de conta.
+- [ ] Testar conta A/B, instalação revogada, segredo incorreto, backup com/sem números, relatório consultivo iOS/tablet.
+- [ ] Simular perda de rede durante chamadas e envio de lote; retomar sessão e verificar ACK e deduplicação; confirmar carimbo do servidor.
+- [ ] Verificar se audit_batch não aceita dados de outra instalação, se campos desconhecidos são descartados e se não há números em auditoria.
+- [ ] Testar cadastro/ativação, alerta, confirmação administrativa, receita total com mais de 50 pedidos, renovação e troca de aparelho.
+- [ ] Verificar ausência de segredos no pacote, política de privacidade/retenção e processo de exclusão de dados.

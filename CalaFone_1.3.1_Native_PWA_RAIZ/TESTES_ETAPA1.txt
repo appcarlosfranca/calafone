@@ -1,0 +1,75 @@
+
+> calafone@1.0.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: teste ativo sem rede
+ok 1 - teste ativo sem rede
+  ---
+  duration_ms: 1.227903
+  type: 'test'
+  ...
+# Subtest: anual ativo
+ok 2 - anual ativo
+  ---
+  duration_ms: 1.142144
+  type: 'test'
+  ...
+# Subtest: carência no vencimento
+ok 3 - carência no vencimento
+  ---
+  duration_ms: 0.18001
+  type: 'test'
+  ...
+# Subtest: carência finalizada
+ok 4 - carência finalizada
+  ---
+  duration_ms: 0.132899
+  type: 'test'
+  ...
+# Subtest: relógio retrocedido
+ok 5 - relógio retrocedido
+  ---
+  duration_ms: 0.092088
+  type: 'test'
+  ...
+# Subtest: sem licença
+ok 6 - sem licença
+  ---
+  duration_ms: 0.094632
+  type: 'test'
+  ...
+# Subtest: datas inválidas
+ok 7 - datas inválidas
+  ---
+  duration_ms: 0.123555
+  type: 'test'
+  ...
+# Subtest: sete lembretes prévios
+ok 8 - sete lembretes prévios
+  ---
+  duration_ms: 0.135603
+  type: 'test'
+  ...
+# Subtest: não reagendar lembretes passados
+ok 9 - não reagendar lembretes passados
+  ---
+  duration_ms: 0.317747
+  type: 'test'
+  ...
+# Subtest: sete temas com contraste textual mínimo WCAG AA
+ok 10 - sete temas com contraste textual mínimo WCAG AA
+  ---
+  duration_ms: 3.174204
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 81.976245
+Erros de sintaxe JS/JSX/TS: 0

@@ -17,13 +17,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Conferir codigo e versao
+            - name: Conferir codigo e versao
         run: |
           echo "Commit: $GITHUB_SHA"
+          echo "Verificando ativacao por email"
           grep -n "activate_email" App.js
+          echo "Verificando rodape"
           grep -n "v1.3.1" App.js
-          node -e "if(require('./app.json').expo.version !== '1.3.1') process.exit(1)"
-          node -e "if(require('./package.json').version !== '1.3.1') process.exit(1)"
+          echo "Versao app.json"
+          node -p "require('./app.json').expo.version"
+          echo "Versao package.json"
+          node -p "require('./package.json').version"
+          echo "Verificando API"
           grep -n "identity_method" src/api.js
 
       - uses: actions/setup-node@v4

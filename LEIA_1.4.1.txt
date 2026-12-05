@@ -1,0 +1,1 @@
+CalaFone Web 1.4.1 — envie index.html, app.css, web-app.mjs e sw.js à raiz do GitHub. O workflow web existente publica automaticamente. Nenhuma alteração no Android ou backend. Indicadores limitados aos 50 eventos recebidos, não são totais históricos.

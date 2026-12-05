@@ -1,0 +1,13 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {defaults,validate,minute,clock,group,csv,portable,parsePortable} from '../src/operations.mjs';
+test('cinco perfis padrão',()=>assert.equal(validate(defaults()).profiles.length,5));
+test('modo estrito preservado',()=>assert.equal(defaults().profiles[1].strict,true));
+test('horário de resumo',()=>assert.equal(clock(minute('19:00')),'19:00'));
+test('horário inválido',()=>assert.throws(()=>minute('24:00')));
+test('perfil inexistente',()=>assert.throws(()=>validate({...defaults(),selected:'bad'})));
+test('agendamento inválido',()=>assert.throws(()=>validate({...defaults(),schedules:[{profile:'p0',days:0,start:0,end:5}]})));
+test('agrupa formato nacional e internacional',()=>assert.equal(group([{number:'+55 79 99999-9999',at:1,line:'a'},{number:'79999999999',at:2,line:'a'}]).length,1));
+test('separa linhas',()=>assert.equal(group([{number:'123',at:1,line:'a'},{number:'123',at:2,line:'b'}]).length,2));
+test('ordem decrescente dos eventos',()=>assert.equal(group([{number:'123',at:1},{number:'123',at:3}])[0].events[0].at,3));
+test('proteção contra fórmulas CSV',()=>assert.ok(csv([{number:'=1+1',line:'a',at:1,decision:'BLOCK'}]).includes("'=1+1")));
+test('exportação e importação',()=>assert.deepEqual(parsePortable(portable(defaults())).operations,defaults()));
+test('versão incompatível',()=>assert.throws(()=>parsePortable('{"version":2}')));

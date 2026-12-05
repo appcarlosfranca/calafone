@@ -9,6 +9,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     env:
       EXPO_PUBLIC_SUPABASE_URL: ${{ vars.EXPO_PUBLIC_SUPABASE_URL }}
       EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
@@ -16,20 +17,6 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
-
-            - name: Conferir codigo e versao
-        run: |
-          echo "Commit: $GITHUB_SHA"
-          echo "Verificando ativacao por email"
-          grep -n "activate_email" App.js
-          echo "Verificando rodape"
-          grep -n "v1.3.1" App.js
-          echo "Versao app.json"
-          node -p "require('./app.json').expo.version"
-          echo "Versao package.json"
-          node -p "require('./package.json').version"
-          echo "Verificando API"
-          grep -n "identity_method" src/api.js
 
       - uses: actions/setup-node@v4
         with:
@@ -40,23 +27,40 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - run: npm install --no-audit --no-fund
+      - name: Conferir codigo atualizado
+        run: |
+          echo "Commit: $GITHUB_SHA"
+          grep -q "activate_email" App.js
+          grep -q "v1.3.1" App.js
+          echo "Versao do aplicativo:"
+          node -p "require('./app.json').expo.version"
+          echo "Versao do pacote:"
+          node -p "require('./package.json').version"
 
-      - run: npm test && bash tests/run-native-tests.sh && bash tests/run-refinement-tests.sh
+      - name: Instalar dependencias
+        run: npm install --no-audit --no-fund
 
-      - run: npx expo prebuild --platform android --clean --no-install
+      - name: Executar testes
+        run: |
+          npm test
+          bash tests/run-native-tests.sh
+          bash tests/run-refinement-tests.sh
 
-      - name: Compilar APK atualizado
+      - name: Preparar Android
+        run: npx expo prebuild --platform android --clean --no-install
+
+      - name: Compilar APK
         run: |
           cd android
           ./gradlew clean assembleRelease --no-daemon
 
-      - name: Identificar APK
+      - name: Preparar arquivo APK
         run: |
           mkdir -p dist
           cp android/app/build/outputs/apk/release/app-release.apk dist/CalaFone-v1.3.1-${GITHUB_RUN_NUMBER}.apk
 
-      - uses: actions/upload-artifact@v4
+      - name: Disponibilizar APK
+        uses: actions/upload-artifact@v4
         with:
           name: CalaFone-v1.3.1-${{ github.run_number }}
           path: dist/*.apk

@@ -19,7 +19,8 @@ function Main(){
  const [theme,setTheme]=useState(0),[screen,setScreen]=useState('login'),[themeOpen,setThemeOpen]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[session,setSession]=useState(null),[lease,setLease]=useState(null),[lastSeen,setLastSeen]=useState(0),[now,setNow]=useState(Date.now()),[ready,setReady]=useState(false),[adminIntent,setAdminIntent]=useState(false);
  const [login,setLogin]=useState(''),[password,setPassword]=useState(''),[phone,setPhone]=useState('+55 '),[email,setEmail]=useState(''),[otp,setOtp]=useState(''),[devices,setDevices]=useState([]),[replace,setReplace]=useState(null),[price,setPrice]=useState(null),[order,setOrder]=useState(null),[admin,setAdmin]=useState(null),[reference,setReference]=useState(''),[orderId,setOrderId]=useState('');
  const [commerce,setCommerce]=useState(null),[pix,setPix]=useState(null);
- const ownCommerce=commerce?.owner===session?.id?commerce.data:null, ownPix=pix?.owner===session?.id?pix.data:null;
+ const ownCommerce=session?.id && commerce?.owner===session.id ? (commerce.data ?? null) : null;
+ const ownPix=session?.id && pix?.owner===session.id ? (pix.data ?? null) : null;
  const t=themes[theme],{width}=useWindowDimensions(),wide=width>=800, status=licenseStatus(lease,now,lastSeen), guard=useRef(false), leaseRef=useRef(null);
  const msg=x=>setMessage(x||'');
  const go=s=>{setScreen(s);msg('');setOtp('');};

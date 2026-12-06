@@ -1,0 +1,3 @@
+CalaFone Web 1.6.0-beta.2
+Substitua index.html, web-app.mjs e sw.js na raiz do repositorio. Aguarde o workflow Web concluir e recarregue. Acesso como administrador > Administracao > Homologacao PIX. Nao pague QR de teste.
+Correcao da versao exibida e renovacao do cache. Nenhuma alteracao no APK ou backend.

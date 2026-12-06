@@ -2,13 +2,14 @@
   "expo": {
     "name": "CalaFone",
     "slug": "calafone",
-    "version": "1.3.1",
+    "version": "1.3.2",
     "scheme": "calafone",
     "orientation": "default",
     "icon": "./assets/logo.png",
     "userInterfaceStyle": "automatic",
     "android": {
-      "package": "br.com.calafone.app"
+      "package": "br.com.calafone.app",
+      "versionCode": 2
     },
     "ios": {
       "bundleIdentifier": "br.com.calafone.app",

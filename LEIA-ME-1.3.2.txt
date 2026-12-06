@@ -1,0 +1,6 @@
+CalaFone Android 1.3.2 — homologação PIX
+
+Substituir somente App.js, app.json, package.json e src/api.js no repositório existente. Não substituir os arquivos Web, os serviços nativos ou as funções Supabase.
+Executar Actions > Android APK de teste > Run workflow > main. Baixar o artefato APK da execução nova. Instalar sobre o aplicativo atual somente se assinatura e versionCode forem compatíveis. Este pacote define versionCode 2 (o fonte anterior não especificava versionCode).
+
+Testes locais: 22 JS, 34 regras Java, 16 refinamentos e 8 agendamentos, todos aprovados. Sintaxe JSX/JS verificada. Build Android, assinatura APK e teste de checkout no dispositivo ainda pendentes. Não foi realizado novo pagamento. PIX real permanece restrito ao administrador por decisão de homologação. Pedido pendente anterior pode ser reaproveitado pelo backend ao gerar PIX; não é necessário renovar a licença existente para testar a interface.

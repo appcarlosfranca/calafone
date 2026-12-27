@@ -169,4 +169,41 @@ begin
 end $$;
 revoke execute on function public.cf_family_attempt_allow_candidate(uuid) from public,anon,authenticated,service_role;
 grant execute on function public.cf_family_attempt_allow_candidate(uuid) to service_role;
+-- Transport-safe JSON/hex RPC boundary so clients never send PostgreSQL bytea[] literals.
+create function public.cf_issue_family_batch_json_candidate(p_owner uuid,p_hashes jsonb,p_invite_expires timestamptz,p_limit int)
+returns int language plpgsql security definer set search_path='' as $$
+declare hs bytea[];
+begin
+ if p_hashes is null or jsonb_typeof(p_hashes)<>'array' then raise exception 'O lote exige dez convites distintos'; end if;
+ if jsonb_array_length(p_hashes)<>10 or exists(select 1 from jsonb_array_elements(p_hashes) j where jsonb_typeof(j)<>'string' or (j#>>'{}')!~'^[a-f0-9]{64}$') then raise exception 'O lote exige dez convites distintos'; end if;
+ select array_agg(decode(value,'hex') order by ordinality) into hs from jsonb_array_elements_text(p_hashes) with ordinality;
+ return public.cf_issue_family_batch_candidate(p_owner,hs,p_invite_expires,true,null,p_limit);
+end $$;
+create function public.cf_claim_family_hex_candidate(p_user uuid,p_hash text)
+returns jsonb language plpgsql security definer set search_path='' as $$
+begin
+ if p_hash is null or p_hash!~'^[a-f0-9]{64}$' then raise exception 'Convite inválido ou indisponível'; end if;
+ return public.cf_claim_family_invite_candidate(p_user,decode(p_hash,'hex'));
+end $$;
+revoke execute on function public.cf_issue_family_batch_candidate(uuid,bytea[],timestamptz,boolean,timestamptz,int),public.cf_claim_family_invite_candidate(uuid,bytea) from service_role;
+revoke execute on function public.cf_issue_family_batch_json_candidate(uuid,jsonb,timestamptz,int),public.cf_claim_family_hex_candidate(uuid,text) from public,anon,authenticated,service_role;
+grant execute on function public.cf_issue_family_batch_json_candidate(uuid,jsonb,timestamptz,int),public.cf_claim_family_hex_candidate(uuid,text) to service_role;
+-- OPTIONAL admin operation; only run after the owner confirms the specific local order was never paid
+-- and authorizes cancellation. No deletion, no provider call. Whole cancellation + grant transaction is atomic.
+create function public.cf_cancel_unlinked_and_grant_owner_candidate(p_user uuid,p_email text,p_order uuid,p_limit int,p_reason text)
+returns jsonb language plpgsql security invoker set search_path='' as $$
+declare o public.cf_orders%rowtype;
+begin
+ if p_order is null or p_reason is null or length(btrim(p_reason)) not between 3 and 200 then raise exception 'Conciliação inválida'; end if;
+ if not exists(select 1 from auth.users u where u.id=p_user and lower(u.email)=lower(btrim(p_email)) and u.email_confirmed_at is not null and u.raw_app_meta_data->>'calafone_admin'='true') then raise exception 'Titular administrador não confirmado'; end if;
+ perform pg_advisory_xact_lock(hashtextextended(p_user::text,0));
+ select * into o from public.cf_orders where id=p_order and user_id=p_user for update;
+ if not found or o.status<>'pending' or o.payment_reference is not null or o.paid_at is not null or o.confirmed_by is not null or exists(select 1 from public.cf_pix_prod_links where order_id=p_order) then raise exception 'Pedido vinculado ou com indício de pagamento; conciliar externamente'; end if;
+ if exists(select 1 from public.cf_orders where user_id=p_user and status='pending' and id<>p_order) then raise exception 'Há outros pedidos pendentes'; end if;
+ update public.cf_orders set status='cancelled' where id=p_order;
+ insert into public.cf_events(user_id,kind,details) values(p_user,'admin_unlinked_order_cancelled',jsonb_build_object('order_id',p_order,'previous_status','pending','new_status','cancelled','reason',btrim(p_reason)));
+ perform public.cf_grant_owner_lifetime_candidate(p_user,p_email,p_limit,p_reason);
+ return public.cf_profile_benefit_candidate(p_user);
+end $$;
+revoke execute on function public.cf_cancel_unlinked_and_grant_owner_candidate(uuid,text,uuid,int,text) from public,anon,authenticated,service_role;
 commit;
